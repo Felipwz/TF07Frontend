@@ -1,12 +1,69 @@
 <% layout('./layouts/main') -%>
 
-<main class="container my-4 d-flex align-items-center">
-  <div class="card-body text-center p-5">
-    <h1 class="display-6 fw-semibold mb-2">Olá <%= user.name %></h1>
-    <p class="text-secondary mb-4">Você está autenticado. Use o botão abaixo para continuar ou sair da sessão.</p>
-
-    <div class="d-flex gap-2 justify-content-center">
-      <button class="btn btn-outline-danger px-4" id="btn-sair">Sair</button>
+<main class="container my-4">
+  <!-- Saudação ao usuário logado -->
+  <div class="card mb-4">
+    <div class="card-body text-center p-4">
+      <h1 class="display-6 fw-semibold mb-2">Olá <%= user.name %>
+      </h1>
+      <p class="text-secondary mb-4">Você está autenticado. Abaixo está a lista de todos os usuários cadastrados.</p>
+      
+      <div class="d-flex gap-2 justify-content-center">
+        <button class="btn btn-outline-danger px-4" id="btn-sair">Sair</button>
+      </div>
+      </div>
+      </div>
+      
+      <!-- Lista de usuários -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="h5 mb-0">Lista de Usuários</h2>
+        </div>
+        <div class="card-body">
+          <% if (users && users.length> 0) { %>
+            <div class="row">
+              <% for (const usuario of users) { %>
+                <div class="col-md-6 col-lg-4 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body">
+                      <% if (usuario.photo) { %>
+                        <img src="/storage/images/<%= usuario.photo %>" alt="Foto de <%= usuario.name %>"
+                          class="rounded-circle mb-3" style="width: 60px; height: 60px; object-fit: cover;">
+                        <% } else { %>
+                          <div
+                            class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                            style="width: 60px; height: 60px;">
+                            <i class="text-white">👤</i>
+                          </div>
+                          <% } %>
+      
+                            <h5 class="card-title">
+                              <%= usuario.name %>
+                            </h5>
+                            <p class="card-text text-muted">
+                              <small>
+                                <strong>Email:</strong>
+                                <%= usuario.email %><br>
+                                  <strong>ID:</strong>
+                                  <%= usuario.id %><br>
+                                    <strong>Cadastrado em:</strong>
+                                    <%= new Date(usuario.created_at).toLocaleDateString('pt-BR') %>
+                              </small>
+                            </p>
+      
+                            <% if (usuario.id===user.id) { %>
+                              <span class="badge bg-primary">Você</span>
+                              <% } %>
+                    </div>
+                  </div>
+                </div>
+                <% } %>
+            </div>
+            <% } else { %>
+              <div class="text-center py-4">
+                <p class="text-muted">Nenhum usuário encontrado.</p>
+              </div>
+              <% } %>
     </div>
   </div>
 </main>
